@@ -13,8 +13,25 @@
     <h1>{{ arreglo }}</h1>
 
     <ul>
-      <li v-for="estudiante in arreglo">{{ estudiante }}</li>
+      <li v-show="nombre" v-for="{ nombre, apellido } in arreglo" :key="nombre">
+        {{ nombre }}- {{ apellido }}
+      </li>
     </ul>
+
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="{ nombre, apellido } in arreglo" :key="nombre">
+          <td>{{ nombre }}</td>
+          <td>{{ apellido }}</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </template>
 
