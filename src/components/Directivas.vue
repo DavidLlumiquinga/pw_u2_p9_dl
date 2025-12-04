@@ -32,6 +32,20 @@
         </tr>
       </tbody>
     </table>
+
+    <hr>
+    <br>
+    <label for="id_nombre_1">Nombre</label>
+    <input v-model="nombre" v-on:keypress="agregarEstudiante1" id="id_nombre_1" type="text">
+    <label for="id_apellido_1">Apellido</label>
+    <input v-model="apellido" v-on:keypress.enter="agregarEstudiante1" id="id_apellido_1" type="text">
+    <h1>{{ arreglo }}</h1>
+    <ul>
+      <li v-show="nombre" v-for="{ nombre, apellido } in arreglo" :key="nombre">
+        {{ nombre }}- {{ apellido }}
+      </li>
+      <h2>Tabla</h2>
+    </ul>
   </div>
 </template>
 
@@ -58,6 +72,22 @@ export default {
       this.arreglo.push(estu);
       this.limpiarFormulario();
     },
+        agregarEstudiante1(event) {
+          console.log("evento")
+      const estu = {
+        nombre: this.nombre,
+        apellido: this.apellido,
+      };
+      this.arreglo.push(estu);
+      this.limpiarFormulario();
+          if(event.charCode!==13){
+            return;
+          }
+          console.log("Presiono Enter")
+        console.log("Agrego estudiante 1")
+      console.log(event)
+      console.log(event.charCode)
+    },
     limpiarFormulario() {
       this.nombre = null;
       this.apellido = null;
@@ -66,4 +96,8 @@ export default {
 };
 </script>
 
-<style></style>
+<style>
+
+</style>
+
+
